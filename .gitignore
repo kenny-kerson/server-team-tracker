@@ -1,0 +1,15 @@
+# macOS
+.DS_Store
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# OS / backup
+*~
+*.bak
+
+# 향후 자동화 스크립트 산출물 (도입 시 주석 해제)
+# /generated/
+# *.lock
