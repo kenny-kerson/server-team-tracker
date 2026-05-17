@@ -7,7 +7,7 @@
 
 서버개발팀(40명) Tech Manager 가 GitLab 에서 운영하는 **2026년 프로젝트·M/M·유휴 리소스 트래커**. 구글시트 대체. Markdown + git 기반.
 
-**현재 단계**: 🚧 초기 셋업 — 모든 운영 파일이 *샘플 데이터* 로 채워져 있음. 실 운영 전 [`_rules/transition.md`](./_rules/transition.md) 의 5단계 절차로 전환.
+**현재 단계**: 🚧 초기 셋업 — 모든 운영 파일이 *샘플 데이터* 로 채워져 있음. 실 운영 즉시 ToDo 는 [`KICKOFF.md`](./KICKOFF.md) 의 3단계 체크리스트, 상세 절차는 [`_rules/transition.md`](./_rules/transition.md) 의 5단계.
 
 ### 파일 배치 (한눈에)
 

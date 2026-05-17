@@ -3,7 +3,7 @@
 서버개발팀(40명) 2026년 프로젝트·M/M 관리 저장소.
 
 > 🚧 **현재 단계: 초기 셋업** — 모든 운영 파일이 *샘플 데이터* 로 채워져 있음.
-> 실 운영 시작 전 [`_rules/transition.md`](./_rules/transition.md) 의 5단계 절차로 실데이터 교체 필요.
+> 👉 **즉시 시행 ToDo**: [`KICKOFF.md`](./KICKOFF.md) 의 3단계 체크리스트 우선. 상세 절차는 [`_rules/transition.md`](./_rules/transition.md).
 > 샘플 항목:
 > - `SAMPLE_DASHBOARD_2026-05-2w.md` (현재 주차 스냅샷)
 > - `projects/sample_payment-refactor.md` (in-progress)
@@ -37,6 +37,7 @@ server-team-tracker/
 ├── README.md                              ← 이 문서 — 인간 운영자 진입점
 ├── CLAUDE.md                              ← **AI agent 진입점** (자동 로드)
 ├── AGENTS.md                              ← Codex·Cursor 등 타 agent 용 CLAUDE.md redirect
+├── KICKOFF.md                             ← 실 운영 시작 즉시 ToDo (초기 셋업 단계에서만 존재)
 ├── SAMPLE_DASHBOARD_<YYYY-MM-Nw>.md       ← 현재 주차 대시보드 (매주 갱신, root 에 1개만)
 ├── (SAMPLE_)REPORT_<YYYY-MM-Nw>.md        ← 현재 주차 리포트 (생성 시점부터, root 에 1개만)
 ├── REPORT_TEMPLATE.md                     ← 리포트 템플릿 (주차 suffix 없음)
