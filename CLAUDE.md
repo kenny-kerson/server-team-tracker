@@ -24,6 +24,7 @@ projects/drop/<YYYY-MM>/      ← cancelled (취소월)
 dashboards/<YYYY-MM>/ ← 과거 주차 대시보드 아카이브
 reports/<YYYY-MM>/    ← 과거 주차 리포트 아카이브
 standings/    ← Tech Manager ↔ sub-org-lead 스탠딩 기록 (월별 1파일 + AI 집계)
+incidents/<YYYY-MM>/  ← 장애 post-mortem (한글 장애명 허용) + `_stats.md` 통계
 _rules/        ← vocabulary·컨벤션·ADR·로드맵·전환 가이드
 ```
 
@@ -32,7 +33,7 @@ _rules/        ← vocabulary·컨벤션·ADR·로드맵·전환 가이드
 | # | 파일 | 왜 |
 |---|------|-----|
 | 1 | [README.md](./README.md) | 디렉터리·워크플로우·운영 환경·현재 단계 |
-| 2 | [_rules/decisions.md](./_rules/decisions.md) | **19개 ADR** — 왜 이렇게 설계됐는지·폐기된 안·재도입 금지 항목 |
+| 2 | [_rules/decisions.md](./_rules/decisions.md) | **20개 ADR** — 왜 이렇게 설계됐는지·폐기된 안·재도입 금지 항목 |
 | 3 | [_rules/conventions.md](./_rules/conventions.md) | frontmatter 필드·본문 구조·M/M 산정·MR 컨벤션 |
 | 4 | [_rules/transition.md](./_rules/transition.md) | 샘플→실데이터 전환 절차 (현재 단계 이해) |
 | 5+ | 작업 영역별 | [_rules/domains.md](./_rules/domains.md)·[_rules/team.md](./_rules/team.md)·[_rules/roadmap.md](./_rules/roadmap.md) |
@@ -65,6 +66,7 @@ _rules/        ← vocabulary·컨벤션·ADR·로드맵·전환 가이드
 | ADR-016 | AI 를 standing 파일에만 두기 / AI 별도 파일들 / 일별 파일 분리 | standings 월별 1파일 + `_action_items.md` cross-file 집계 |
 | ADR-018 | `rules/` 일반 폴더명 | `_rules/` (underscore prefix, 가드레일 영역 가시화) |
 | ADR-019 | `kenny.k → 상위 조직장 공유` (업 방향) | `kenny.k → finn, emmett 공유` (다운 방향, standing 의 본질에 맞춤) |
+| ADR-020 | 장애명 영문 alias / P1·P2 등 SRE 스타일 / 진행상태 필드 | 한글 장애명 (식별 즉각성) + `CRITICAL`/`MAJOR`/`MINOR`/`LOW` enum + post-mortem 만 기록 |
 
 ### 표기 규칙
 
@@ -89,6 +91,8 @@ _rules/        ← vocabulary·컨벤션·ADR·로드맵·전환 가이드
 | standing 신규 AI 도출 | 해당 standing 파일 + `standings/_action_items.md` 집계 — **둘 다** |
 | standing AI 종료 (done/cancelled) | standing 파일 상태·종료일 기록 + `_action_items.md` 행 *제거* |
 | sub-org-lead 변경 (`team.md` role) | `team.md` `role` 컬럼 + `standings/_TEMPLATE.md` participants + 향후 standing 파일 참석자 섹션 |
+| 신규 incident 등록 | `incidents/<YYYY-MM>/<level>-<장애명>-<YYYYMMDD>.md` 파일 추가 + `incidents/_stats.md` (§1·§5 + 비중 재계산) |
+| 기존 incident 의 level·emergency_deploy·domain 수정 | `incidents/_stats.md` 영향 셀 모두 재계산 |
 
 ### status ↔ 폴더 매핑 (필수 기억)
 

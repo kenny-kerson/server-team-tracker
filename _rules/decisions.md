@@ -192,6 +192,29 @@
 - **결과**: standing 페이지는 sub-org 일상 운영에 집중, 상위 보고는 REPORT 페이지에 집중하는 *명확한 분리*.
 - **트레이드오프**: 상위 보고할 내용을 어디에 모으는가? — REPORT_TEMPLATE 의 §4·§5 가 그 역할. standing 의 "이슈"·"Action Item" 섹션이 REPORT 의 입력 소재로 활용.
 
+## ADR-020: 장애기록 (incidents) 도입 + 한글 파일명 예외
+
+- **결정일**: 2026-05-17
+- **맥락**: 장애 post-mortem 을 git 으로 추적 + 월별·레벨별 통계로 추세 파악 필요. ADR-009 가 *사람 이름* 은 영문 alias 로 통제하나, 장애명은 *식별의 즉각성*(사고 회고 시 검색·인식) 이 우선.
+- **결정**:
+  - **폴더**: `incidents/<YYYY-MM>/` (발생월 기준)
+  - **파일명**: `<LEVEL>-<장애명>-<YYYYMMDD>.md` — **장애명은 한글 그대로** (예: `결제PG장애`). ADR-009 의 영문 alias 컨벤션은 *사람* 에 한정.
+  - **레벨 enum**: `CRITICAL` / `MAJOR` / `MINOR` / `LOW` (대문자 그대로 파일명에 포함)
+  - **frontmatter 필수 메타**: `level`·`emergency_deploy`·`occurred_at`·`detected_at`·`resolved_at`·`incident_commander`·`wiki_url` + 선택(`domain`·`related_project`)
+  - **본문 구조**: `## 개요` / `## 상세 내용`(wiki 링크) / `## 재발방지대책`(표) — 4섹션 미니멀
+  - **통계**: `incidents/_stats.md` 별도 집계 (action_items 패턴과 동일)
+  - **재발방지대책 추적**: incident 파일 내에만 (cross-file 집계는 roadmap 보류 — 사례 데이터 쌓인 후 도입 판단)
+- **결과**: post-mortem 표준 형식 확보, 월·레벨·도메인 별 추세 분석 가능. 한글 파일명으로 사고 직후 검색·식별 즉각.
+- **트레이드오프**:
+  - 한글 파일명: URL 인코딩 시 길어짐, 일부 도구에서 깨질 수 있음 — git/GitHub/GitLab 은 UTF-8 지원하므로 실 운영 영향 적음
+  - level enum 4단계: 운영 시 경계 모호한 사례 발생 가능 — 컨벤션 명시 + 사례별 ADR 보강
+- **폐기**:
+  - P1/P2/P3/P4 SRE 스타일 (현 팀 문화에 익숙하지 않음)
+  - S1/S2/S3 (세분도 부족)
+  - 장애명 영문 alias (사고 직후 인식 속도 저하 우려)
+  - 진행 상태(`status: open/resolved`) 필드 (post-mortem 만 기록하는 본 모델에는 불필요 — 모든 incident 는 *종료 후 기록*)
+- **재도입 금지**: 한 파일에 진행 중 장애와 종료된 장애를 섞지 말 것. incident = 종료된 사건의 회고.
+
 ---
 
 ## ADR 추가 규칙

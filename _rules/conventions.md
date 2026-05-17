@@ -253,6 +253,85 @@ standings/
 | AI 종료 (done/cancelled) | standing 파일 상태·종료일 기록 + `_action_items.md` 행 *제거* |
 | sub-org-lead 변경 (입사·이동) | `team.md` `role` 컬럼 + `_TEMPLATE.md` participants + 향후 standing 파일 참석자 섹션 |
 
+## 장애기록 (incidents) 운영 규칙
+
+장애 발생 시 post-mortem 형식의 기록을 git 으로 추적.
+
+### 파일·폴더 구조
+
+```
+incidents/
+├── _TEMPLATE.md                                ← incident 파일 템플릿
+├── _stats.md                                   ← 월별·레벨별·도메인별 통계 집계
+└── <YYYY-MM>/                                  ← 장애 *발생월* 기준
+    └── (sample_)<LEVEL>-<장애명>-<YYYYMMDD>.md
+```
+
+### 파일명 규칙
+
+- 형식: `<LEVEL>-<장애명>-<YYYYMMDD>.md`
+- `LEVEL`: 아래 enum (대문자 그대로)
+- `장애명`: **한글 그대로 사용** (예: `결제PG장애`). 다른 파일명 컨벤션과 다른 *예외* — 장애 식별의 즉각성 우선 (ADR-020)
+- `YYYYMMDD`: 발생일 (frontmatter `occurred_at` 의 날짜 부분)
+- 샘플 단계: `sample_` prefix 추가 (예: `sample_CRITICAL-결제PG장애-20260513.md`)
+
+### 장애레벨 enum
+
+| 레벨 | 의미 |
+|------|------|
+| `CRITICAL` | 서비스 중단·매출 직접 영향·외부 가시 |
+| `MAJOR`    | 주요 기능 장애·다수 사용자 영향, 일시적 회피 가능 |
+| `MINOR`    | 일부 기능·소수 사용자 영향, 운영 우회 가능 |
+| `LOW`      | 내부 영향만, 사용자 미인지 |
+
+새 레벨 추가는 ADR 로 처리.
+
+### frontmatter 필수 필드
+
+| 필드 | 의미 | 형식 |
+|------|------|------|
+| `title` | 장애명 (본문 # 헤더와 일치) | 한글 자유 |
+| `level` | enum 중 하나 | `CRITICAL`/`MAJOR`/`MINOR`/`LOW` |
+| `emergency_deploy` | 긴급배포 발생 여부 | `true` / `false` |
+| `domain` | 관련 도메인 (선택, `domains.md` enum) | 한글 |
+| `incident_commander` | 책임자 영문 alias (`team.md`) | `kenny.k` 등 |
+| `occurred_at` | 발생 일시 | `YYYY-MM-DD HH:MM` |
+| `detected_at` | 인지 일시 | 동일 형식 |
+| `resolved_at` | 해결 일시 | 동일 형식 |
+| `related_project` | 관련 프로젝트 ID (선택) | `projects/` 또는 `done/drop` 의 id |
+| `wiki_url` | 상세 분석 위키 URL | 절대 URL |
+
+### 본문 섹션 구조
+
+| 섹션 | 필수성 | 내용 |
+|------|--------|------|
+| `# <장애명>` | 필수 | frontmatter `title` 과 일치 |
+| `## 개요` | 필수 | 2~3줄 — 무엇이·언제·영향 범위 |
+| `## 상세 내용` | 필수 | 본문에는 wiki 링크만, 상세는 wiki 에 |
+| `## 재발방지대책` | 필수 | 대책·담당·마감·상태 표. 본 파일 내에서만 추적 (cross-file 집계 X) |
+
+### 정합성 동시 갱신
+
+| 트리거 | 동시 갱신 대상 |
+|--------|---------------|
+| 신규 incident 파일 추가 | `incidents/_stats.md` 의 §1 월별 표 + §5 인덱스 + §2·§3·§4 비중 |
+| 기존 incident 의 `level`·`emergency_deploy`·`domain` 수정 | `_stats.md` 의 영향 셀 모두 재계산 |
+| 재발방지대책 표의 상태 변경 (open → done 등) | 해당 incident 파일 내에서만 (집계에 영향 없음) |
+
+### 운영 규칙
+
+- incident 파일 **삭제 금지** — 잘못 등록 시 메타 수정 + 본문에 정정 사유 명시
+- 한 사건에 여러 도메인 영향 시: 가장 큰 도메인 1개를 `domain` 에 명시, 본문 개요에 상세
+- `related_project` 는 incident 가 *특정 프로젝트 작업과 직결* 된 경우만. 일반 운영 장애는 비움
+
+### MR 컨벤션
+
+| 변경 유형 | 제목 prefix |
+|----------|-------------|
+| 신규 incident 등록 | `incident: <LEVEL> <장애명> <YYYY-MM-DD>` |
+| 기존 incident 수정 (재발방지 진척 등) | `incident: update <장애명> - <변경 요약>` |
+| _stats.md 만 갱신 (월말 정합성) | `incident: stats 갱신 <YYYY-MM>` |
+
 ## 폴더 구조 (status 별)
 
 데이터 파일은 status 에 따라 다음 위치 — `projects/inbox/` → `projects/` → `projects/done/`/`projects/pending/`/`projects/drop/` 흐름:

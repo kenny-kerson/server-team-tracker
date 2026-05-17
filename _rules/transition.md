@@ -12,6 +12,7 @@
 | 도메인 enum | `_rules/domains.md` 의 샘플 8개 | 실 운영 도메인 |
 | (선택) 리포트 | 미생성 (템플릿만 존재) | 첫 보고 주차에 `REPORT_<YYYY-MM-Nw>.md` 생성 |
 | 스탠딩 기록 | `standings/sample_standing-2026-05.md` + `standings/_action_items.md` (샘플 AI 3건) | `standings/standing-<YYYY-MM>.md` (prefix 제거) + 실 AI 집계 |
+| 장애기록 | `incidents/2026-{02,05}/sample_*` (2건) + `incidents/_stats.md` (샘플 통계) | 실 incident 만 (prefix 제거) + 실 통계 |
 
 ## 왜 단계적인가
 
@@ -54,11 +55,12 @@ vocabulary(domains·team) 가 먼저 확정돼야 프로젝트 등록 시 frontm
 
 ### 4단계: 샘플 프로젝트·standing 제거
 
-1. `projects/sample_*.md`·`projects/done/*/sample_*.md`·`standings/sample_*.md`·기타 `sample_*` 파일 삭제
+1. `projects/sample_*.md`·`projects/done/*/sample_*.md`·`standings/sample_*.md`·`incidents/*/sample_*.md`·기타 `sample_*` 파일 삭제
 2. `DASHBOARD_<현재주차>.md` §5 인덱스에서 샘플 행 제거
 3. `standings/_action_items.md` 의 샘플 AI 행 제거 (실 AI 가 들어올 때까지 표 비움)
-4. README·CLAUDE.md 디렉터리 트리에서 `sample_<id>.md` 라인 제거
-5. MR: `chore: 샘플 프로젝트·standing 제거`
+4. `incidents/_stats.md` 의 §1 표·§5 인덱스를 0건/빈 상태로 초기화 (실 incident 가 들어올 때까지)
+5. README·CLAUDE.md 디렉터리 트리에서 `sample_<id>.md` 라인 제거
+6. MR: `chore: 샘플 프로젝트·standing·incident 제거`
 
 ### 5단계 (선택): README "현재 단계" 박스 갱신
 

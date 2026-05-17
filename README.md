@@ -9,6 +9,7 @@
 > - `projects/sample_payment-refactor.md` (in-progress)
 > - `projects/done/2026-02/sample_notification.md` (done — 종료된 샘플)
 > - `standings/sample_standing-2026-05.md` + `standings/_action_items.md` (샘플 AI 3건)
+> - `incidents/2026-{02,05}/sample_*` + `incidents/_stats.md` (샘플 incident 2건)
 > - `_rules/team.md` (샘플 17명 → 실 40명, sub-org-lead 2명 포함)
 > - `_rules/domains.md` (샘플 enum 8개)
 
@@ -18,6 +19,7 @@
 - **팀 전체 월별 부하율** (Capacity vs Demand)
 - **멤버별 가동·유휴 현황** (팀 명단 ↔ 프로젝트 members 매핑)
 - **스탠딩 회의 기록·Action Item** (Tech Manager ↔ sub-org-lead 일별 기록, AI cross-file 집계)
+- **장애기록·통계** (장애 발생 시 post-mortem 기록, 월별·레벨별·도메인별 통계 집계)
 - **변경 이력** — git으로 모든 수정 추적
 
 ## 운영 환경
@@ -54,6 +56,12 @@ server-team-tracker/
 │   ├── _TEMPLATE.md                        ← 월별 standing 파일 템플릿
 │   ├── _action_items.md                    ← 미해결 Action Item cross-file 집계
 │   └── (sample_)standing-<YYYY-MM>.md      ← 월별 1파일, 일별 섹션
+│
+├── incidents/                              ← 장애 post-mortem (한글 장애명 허용)
+│   ├── _TEMPLATE.md                        ← incident 파일 템플릿
+│   ├── _stats.md                           ← 월별·레벨별·도메인별 통계 집계
+│   └── <YYYY-MM>/                          ← 발생월 별 폴더
+│       └── (sample_)<LEVEL>-<장애명>-<YYYYMMDD>.md
 │
 └── _rules/
     ├── conventions.md     ← 작성 규칙·M/M 산정·frontmatter 필드·status 폴더 매핑·파일명 규칙
@@ -118,6 +126,18 @@ server-team-tracker/
 1. `standings/_TEMPLATE.md` 를 복사 → `standings/standing-<YYYY-MM>.md` (샘플 단계는 `sample_` prefix)
 2. frontmatter `month`·`participants` 채움
 3. MR 제목: `standing: <YYYY-MM> 월별 파일 생성`
+
+### 장애기록 (incident) 등록
+1. `incidents/_TEMPLATE.md` 복사 → `incidents/<발생 YYYY-MM>/<LEVEL>-<장애명>-<YYYYMMDD>.md` (샘플 단계는 `sample_` prefix)
+2. frontmatter 필수 메타 채움 (`level`·`emergency_deploy`·`occurred_at`·`detected_at`·`resolved_at`·`incident_commander`·`wiki_url`)
+3. 본문 4섹션 작성: `# 장애명`·`## 개요`·`## 상세 내용`(wiki 링크만)·`## 재발방지대책`(표)
+4. `incidents/_stats.md` §1 월별 표 + §5 인덱스에 행 추가, §2·§3·§4 비중 재계산
+5. MR 제목: `incident: <LEVEL> <장애명> <YYYY-MM-DD>`
+
+### 장애 재발방지대책 진척 갱신
+1. 해당 incident 파일의 `## 재발방지대책` 표에서 상태 변경 (open → in-progress → done)
+2. `_stats.md` 영향 없음 (대책 진척은 통계와 무관)
+3. MR 제목: `incident: update <장애명> - 재발방지 진척`
 
 ## 두 대시보드 페이지의 분리 의도
 

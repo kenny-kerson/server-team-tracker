@@ -16,6 +16,8 @@
 
 **standings 자동 집계 (선택 확장)**: `standings/standing-<YYYY-MM>.md` 의 모든 일별 섹션을 파싱해 미해결 AI 를 `standings/_action_items.md` 에 자동 동기. AI 상태 변경 시 두 파일 정합성 자동 유지 (현재는 수작업).
 
+**incidents 통계 자동 집계 (선택 확장)**: `incidents/*/*.md` 의 frontmatter (`level`·`emergency_deploy`·`domain`·`occurred_at`) 를 파싱해 `incidents/_stats.md` 의 §1 월별 표·§5 인덱스·§2~§4 비중 자동 생성. 추가로 *재발방지대책 cross-file 집계* (현재 incident 파일 내에만) — 자동화 시 별도 `incidents/_open_actions.md` 같은 집계 파일 생성 검토.
+
 **왜 지금은 안 함**:
 - 운영 데이터·컨벤션이 굳기 전에 자동화하면 잦은 수정으로 오히려 비용 증가
 - 6개월간 수작업으로 운영하며 *실제 발생하는 갱신 패턴* 을 관찰 후 도입
@@ -58,6 +60,8 @@ scripts/
 - 도메인별 유휴 0명 + 동일 도메인 신규 프로젝트 동시 → 경고
 - standings: AI ID 중복 / 형식 위반 (`AI-YYYY-MM-NN`) / 소유자가 `team.md` 에 없음 / 마감일 형식 위반 검증
 - standing 파일의 open/in-progress AI 와 `_action_items.md` 행 정합성 (누락·중복 행 검출)
+- incidents: 파일명 패턴 `<LEVEL>-<장애명>-<YYYYMMDD>.md` 검증 / `level` enum 유효성 / 폴더(`<YYYY-MM>`) 와 `occurred_at` 월 일치 / `incident_commander` 가 `team.md` 에 존재
+- `incidents/_stats.md` 통계와 파일들의 실제 분포 일치 (셀 값 mismatch 검출)
 
 **왜 지금은 안 함**:
 - 보류 ①(자동 집계)이 먼저 들어가야 검증 대상이 명확해짐
